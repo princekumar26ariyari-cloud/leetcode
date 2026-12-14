@@ -1,24 +1,26 @@
 class Solution {
 public:
     vector<int> topKFrequent(vector<int>& nums, int k) {
-        unordered_map<int,int>mp;
-        for( int i = 0; i< nums.size(); i++){
-               mp[nums[i]]++ ;
+        unordered_map<int, int>mp;
+
+        for (auto& it: nums) {
+            mp[it]++;
         }
-         vector<int>ans;
-        while(k>0){
-        int maxfreq =0;
-        int count = 0;
-        for( auto & it : mp){
-             if( it.second > maxfreq){
-                maxfreq = it.second;
-                count = it.first;
-             }
+
+        // pair wala vector array create karke store karo. -- {freq, key}
+        vector<pair<int, int>> ans;
+        for (auto& it: mp) {
+            ans.push_back({it.second, it.first});
         }
-             ans.push_back(count);
-             mp[count] = 0;
-             k-- ;
+
+        // sort kar do ans array ko in decreasing order
+        sort(ans.rbegin(), ans.rend());
+
+        vector<int>res;
+        for (int i = 0; i < k; i++) {
+            res.push_back(ans[i].second);        
         }
-        return ans;
+
+        return res;
     }
 };
